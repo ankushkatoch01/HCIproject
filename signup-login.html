@@ -1,0 +1,182 @@
+<html>
+<head>
+  <title>Login / Signup</title>
+  <style>
+   body {
+      font-family: Arial, sans-serif;
+      background-color: #0f1014;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background-color: #1c1e24;
+      padding: 30px 25px;
+      width: 100%;
+      max-width: 350px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: white;
+    }
+
+    .container input,
+.container select {
+  width: 90%;
+  margin: 10px auto;
+  display: block;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.container button {
+  width: 90%;
+  padding: 12px;
+  margin: 15px auto 0;
+  display: block;
+  border: none;
+  border-radius: 8px;
+  background-color: #dc3545;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+    .container button:hover {
+      background-color: #d32f2f;
+    }
+
+    .container p {
+      margin-top: 18px;
+      text-align: center;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .container p a {
+      color: #0dcaf0;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    
+    .hidden {
+      display: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- SIGNUP FORM -->
+  <div class="container" id="signupForm">
+    <h2>Sign Up</h2>
+    <input type="text" id="signupUsername" placeholder="Username" required>
+    <input type="password" id="signupPassword" placeholder="Password" required>
+    <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required>
+    <input type="text" id="signupPhone" placeholder="Phone Number" required>
+    <input type="number" id="signupAge" placeholder="Age" required>
+    <select id="signupGender" required>
+      <option value="" disabled selected>Select Gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+      <option value="other">Other</option>
+    </select>
+    <button onclick="signup()">Sign Up</button>
+    <p>Already have an account? <a href="#" onclick="show('loginForm')">Login</a></p>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="container hidden" id="loginForm">
+    <h2>Login</h2>
+    <input type="text" id="loginUsername" placeholder="Username or Email" required>
+    <input type="password" id="loginPassword" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+    <p>Don't have an account? <a href="#" onclick="show('signupForm')">Sign Up</a></p>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+
+    function signup() {
+      const username = document.getElementById("signupUsername").value.trim();
+      const password = document.getElementById("signupPassword").value;
+      const confirmPassword = document.getElementById("signupConfirmPassword").value;
+      const phone = document.getElementById("signupPhone").value.trim();
+      const age = document.getElementById("signupAge").value.trim();
+      const gender = document.getElementById("signupGender").value;
+
+      if (username.length < 3) {
+        alert("Username must be at least 3 characters.");
+        return;
+      }
+
+      if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{6,}$/.test(password)) {
+        alert("Password must include uppercase, lowercase, digit and be 6+ characters.");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match.");
+        return;
+      }
+
+      if (!/^\d{10}$/.test(phone)) {
+        alert("Invalid phone number.");
+        return;
+      }
+
+      if (isNaN(age) || age < 18 || age > 100) {
+        alert("Enter a valid age between 18-100.");
+        return;
+      }
+
+      if (!gender) {
+        alert("Please select a gender.");
+        return;
+      }
+
+      if (users.some(u => u.username === username)) {
+        alert("Username already exists.");
+        return;
+      }
+
+      users.push({ username, password, age, gender });
+      localStorage.setItem("users", JSON.stringify(users));
+      alert("Signup successful! Please login.");
+      show('loginForm');
+    }
+
+    function login() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value;
+
+      const user = users.find(u => u.username === username && u.password === password);
+      if (!user) {
+        alert("Invalid credentials.");
+        return;
+      }
+
+      localStorage.setItem("isLoggedIn", "true");
+      localStorage.setItem("currentUser", JSON.stringify(user));
+      window.location.href = "index.html"; // redirect after login
+    }
+
+    function show(id) {
+      document.getElementById("signupForm").classList.add("hidden");
+      document.getElementById("loginForm").classList.add("hidden");
+      document.getElementById(id).classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>

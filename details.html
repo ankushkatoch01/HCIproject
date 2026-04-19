@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details | Hind Movies</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Hind Movies</a>
+            <div>
+                <a href="south.html" class="btn btn-outline-light">South</a>
+                <a href="drama.html" class="btn btn-outline-light">Drama</a>
+                <a href="hollywoood.html" class="btn btn-outline-light">Hollywoood</a>
+                <a href="bollywood.html" class="btn btn-outline-light">Bollywood</a>
+                <a href="signup-login.html" class="btn btn-danger">Sign In</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Movie Detail Section -->
+    <div class="movie-detail-hero" id="movieHero">
+        <div class="movie-detail-overlay">
+            <div class="movie-info text-white">
+                <h1 class="movie-title" id="movieTitle">Movie Title</h1>
+                <div class="movie-meta">
+                    <span class="badge bg-danger">HD</span>
+                    <span class="movie-year" id="movieYear">2023</span>
+                    <span class="movie-duration" id="movieDuration">2h 15m</span>
+                </div>
+                <p class="movie-description" id="movieDescription">Movie description goes here.</p>
+                <div class="movie-actions">
+                    <button class="btn btn-danger btn-play">
+                        Play
+                    </button>
+                    <button class="btn btn-outline-light btn-list">
+                        My List
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Similar Movies Section -->
+    <div class="container similar-movies">
+        <h3 class="section-title">More Movies</h3>
+        <div class="similar-movies-container" id="similarMovies">
+            <!-- Similar movies will be inserted here by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer text-center text-white py-3 bg-dark">
+        <p>&copy; 2026 Hind Movies | Created by Ankush</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Movie database matching your index.html
+        const movies = {
+            'k': {
+                title: 'K-drama',
+                description: 'All of Us Are Dead is a thrilling South Korean zombie apocalypse series set in a high school where a deadly virus outbreak turns students into flesh-eating monsters. Trapped inside with no way out, a group of teenagers must fight to survive while facing terrifying choices, betrayal, and emotional loss. Blending intense action with powerful drama and social themes, the series delivers heart-stopping suspense and raw emotion as humanity is tested in the darkest of times.',
+                year: '2022',
+                duration: 'Season 1',
+                image: 'image/k.png',
+                bgImage: 'image/k.png',
+                similar: ['h', '5', 'h3', 'h1']
+            },
+            'h': {
+                title: 'Harry potter',
+                description: 'Harry Potter is a legendary fantasy film series that follows the journey of a young wizard, Harry, as he discovers his magical heritage and attends Hogwarts School of Witchcraft and Wizardry. Alongside his friends Hermione and Ron, Harry faces dark forces, uncovers hidden secrets, and ultimately confronts the dark wizard Lord Voldemort. Filled with magic, friendship, mystery, and adventure, the series captures the battle between good and evil in a world that has enchanted millions across generations.',
+                year: '2023',
+                duration: '2h 28m',
+                image: 'image/h.jpg',
+                bgImage: 'image/h.jpg',
+                similar: ['k', 'h2', 'h4', '5']
+            },
+            '5': {
+                title: 'Pushpa: The Rise',
+                description: 'Pushpa is an action-packed Indian thriller that follows the rise of Pushpa Raj, a fierce and fearless laborer who becomes a powerful figure in the red sandalwood smuggling underworld. Set in the rugged forests of Andhra Pradesh, the film showcases Pushpa’s journey from a low-wage worker to a dominating force, fighting corrupt officials and deadly rivals. With Allu Arjun’s intense performance, iconic dialogues, and powerful music, Pushpa: The Rise captured hearts, while Pushpa: The Rule promises even more grit, rebellion, and explosive drama.',
+                year: '2021',
+                duration: '2h 00m',
+                image: 'image/5.jpg',
+                bgImage: 'image/pu.png',
+                similar: ['h2', 'h3', 'k', 's']
+            },
+            'movieh2': {
+                title: 'John Wick',
+                description: 'John Wick is a high-octane action thriller franchise starring Keanu Reeves as a legendary assassin drawn back into the underworld after the loss of his wife and the killing of his beloved dog. Known for its slick cinematography, intense fight choreography, and an expanding criminal underworld, the series follows Wick as he battles deadly hitmen, crime lords, and global organizations, all while following his own strict code. From vengeance to survival each.',
+                year: '2020',
+                duration: '1h 45m',
+                image: 'image/h2.png',
+                bgImage: 'image/h2.png',
+                similar: ['h3', 'h1', '5', 'k']
+            },
+            'movieh4': {
+                title: 'FATE: The Winx Saga',
+                description: 'Fate: The Winx Saga is a dark fantasy teen drama series that follows Bloom, a fairy with powerful fire magic, as she joins Alfea, a magical boarding school in the Otherworld. While navigating friendships, love, and rivalry, Bloom uncovers hidden truths about her mysterious past and the growing darkness threatening their realm. With intense battles, magical creatures, and emotional twists, the series reimagines the beloved Winx Club in a mature, modern setting full of danger and discovery.',
+                year: '2021',
+                duration: 'Season1-2',
+                image: 'image/h4.download',
+                bgImage: 'image/h4.download',
+                similar: ['h3', 'h6', 's', 'k']
+            },
+            'movieh3': {
+                title: 'Stranger Things',
+                description: 'Stranger Things is a thrilling sci-fi series set in the 1980s that follows a group of kids in the town of Hawkins, Indiana, as they uncover a secret government experiment and a terrifying parallel dimension called the Upside Down. With mysterious disappearances, supernatural creatures, and a powerful girl named Eleven, each season dives deeper into dark conspiracies, heart-pounding suspense, and nostalgic adventure. Blending horror, friendship, and retro vibes, Stranger Things has become a global phenomenon.',
+                year: '2019',
+                duration: 'Season 1-4',
+                image: 'image/h3.jpeg',
+                bgImage: 'image/h3.jpeg',
+                similar: ['h1', 'h2', '5', 's']
+            },
+            'From': {
+                title: 'FROM',
+                description: '“From” is a mind-bending sci-fi horror series that follows the terrifying ordeal of people trapped in a mysterious town they can’t escape. As night falls, horrifying creatures emerge from the woods, forcing residents to uncover the town’s dark secrets and survive. Across Seasons 1 to 3, the show intensifies with psychological twists, supernatural mysteries, and shocking revelations that keep viewers on edge. Led by Harold Perrineau, the series blends suspense, survival, and unraveling reality in a hauntingly immersive world.',
+                year: '2018',
+                duration: 'Season 1-3',
+                image: 'image/h1.png',
+                bgImage: 'image/h1.png',
+                similar: ['h3', 'h2', 'k', '5']
+            },
+            'Devra': {
+                title: 'Devra',
+                description: 'Set in a gritty coastal backdrop, Devara: Part 1 follows the story of a fearless leader as he rises to protect his people from corruption, smuggling, and betrayal. A tale of justice, loyalty, and rebellion, starring N. T. Rama Rao Jr. and directed by Koratala Siva.',
+                year: '2020',
+                duration: '1h 58m',
+                image: 'image/s.png',
+                bgImage: 'image/s.png',
+                similar: ['h1', 'h3', 'k', 'h6']
+            },
+            'Berlin': {
+                title: 'Berlin',
+                description: 'Berlin follows the extravagant and brilliant life of Andrés de Fonollosa, better known as Berlin, the charismatic and cunning jewel thief from Money Heist. Set years before the Royal Mint heist, this prequel explores one of Berlin’s greatest heists — stealing €44 million in jewels from a Parisian auction house with the help of a fresh team of criminals.',
+                year: '2020',
+                duration: '1h 58m',
+                image: 'image/h6.png',
+                bgImage: 'image/h6.png',
+                similar: ['h1', 'h3', 'k', 'h']
+            },
+            'Karthikeya': {
+                title: 'Karthikeya',
+                description: 'Karthikeya is a mystery-thriller film series that follows Dr. Karthik, a curious and intelligent medical student, as he unravels ancient secrets and mythological mysteries. In Part 1, he investigates strange happenings at a temple, while in Part 2, his quest leads him to uncover the hidden power of Lord Krishna’s anklet. Blending science, faith, and adventure, the series delivers suspenseful storytelling with spiritual depth, ancient legends, and gripping action that keeps viewers hooked.',
+                year: '2020',
+                duration: '1h 58m',
+                image: 'image/s1.png',
+                bgImage: 'image/s1.png',
+                similar: ['h1', 'h3', 'k', 'h']
+            },
+            'Avesham': {
+                title: 'Avesham',
+                description: 'Aavesham is a high-energy Malayalam action-comedy film starring Fahadh Faasil in a charismatic and quirky gangster role. Set in Bangalore, the story follows three college students who get into trouble and end up seeking help from a fearless, unpredictable local don. Packed with humor, mass moments, and stylish action, Aavesham blends vibrant storytelling with hilarious twists, catchy dialogues, and Fahadh’s unforgettable screen presence. It’s a wild ride full of chaos, comedy, and pure entertainment.',
+                year: '2020',
+                duration: '1h 58m',
+                image: 'image/s2.png',
+                bgImage: 'image/s2.png',
+                similar: ['h1', 'h3', 'k', 'h']
+            },
+            'Bahubali': {
+                title: 'Bahubali',
+                description: 'Baahubali is a grand Indian epic that tells the legendary tale of Amarendra Baahubali and his son Mahendra Baahubali, set in the ancient kingdom of Mahishmati. The story unfolds with themes of betrayal, bravery, love, and legacy as power struggles shake the empire. With breathtaking visuals, massive battle sequences, and powerful characters, Baahubali: The Beginning sets the stage, while Baahubali: The Conclusion answers the iconic question—“Why did Kattappa kill Baahubali?” An unforgettable saga of heroism and honor.',
+                year: '2020',
+                duration: '1h 58m',
+                image: 'image/s3.png',
+                bgImage: 'image/s3.png',
+                similar: ['h1', 'h3', 'k', 'h']
+            }
+            
+        };
+
+        // Load movie details
+        const urlParams = new URLSearchParams(window.location.search);
+        const movieId = urlParams.get('movie');
+        
+        if (movieId && movies[movieId]) {
+            const movie = movies[movieId];
+            
+            // Set main movie details
+            document.getElementById('movieTitle').textContent = movie.title;
+            document.getElementById('movieDescription').textContent = movie.description;
+            document.getElementById('movieYear').textContent = movie.year;
+            document.getElementById('movieDuration').textContent = movie.duration;
+            document.getElementById('movieHero').style.backgroundImage = `linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.3)), url('${movie.bgImage}')`;
+            document.title = `${movie.title} | Hind Movies`;
+            
+            // Load similar movies
+            const similarContainer = document.getElementById('similarMovies');
+            movie.similar.forEach(similarId => {
+                if (movies[similarId]) {
+                    similarContainer.innerHTML += `
+                        <div class="similar-movie-card">
+                            <a href="details.html?movie=${similarId}">
+                                <img src="${movies[similarId].image}" alt="${movies[similarId].title}">
+                            </a>
+                        </div>
+                    `;
+                }
+            });
+        } else {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

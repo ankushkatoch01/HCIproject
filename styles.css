@@ -1,0 +1,268 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+/* General Body Styling */
+body {
+    background-color: #0f1014;
+    color: white;
+}
+
+/* Hero Section */
+.hero {
+    height: 70vh;
+    background: url('image/banner.jpg') center/cover no-repeat;
+}
+
+.overlay-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.2;
+    z-index: 0;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+
+.movie-card {
+    height: 400px; /* Fixed height for all movie cards */
+    overflow: hidden; /* Hide any image overflow */
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures images cover the area while maintaining aspect ratio */
+    transition: transform 0.3s ease;
+}
+
+.movie-card:hover img {
+    transform: scale(1.05); /* Slight zoom on hover */
+
+}
+
+
+
+
+/* Ensure images don't overflow */
+/* .img-fluid {
+    max-width: 100%;
+    height: auto;
+  } */
+  
+  /* Better spacing for movie cards */
+  /* .movie-card {
+    margin-bottom: 25px;
+  } */
+  
+
+/* .movie-section .col-md-3 {
+    margin-bottom: 30px;
+} */
+
+/* .movie-section img:hover {
+    transform: scale(1.1);
+} */
+
+/* Add these to your existing styles.css */
+/* .movie-detail-hero {
+    height: 80vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    margin-bottom: 3rem;
+} */
+
+/* .movie-detail-overlay {
+    background: linear-gradient(to right, rgba(0,0,0,0.9) 30%, transparent);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+} */
+
+/* .movie-info {
+    max-width: 600px;
+} */
+
+/* .movie-actions .btn {
+    margin-right: 15px;
+    margin-bottom: 10px;
+    min-width: 120px;
+} */
+
+/* .hind-originals {
+    padding: 2rem 5%;
+}
+
+.original-movie {
+    margin-right: 20px;
+    transition: transform 0.3s;
+}
+
+.original-movie:hover {
+    transform: scale(1.05);
+} */
+
+
+/* Footer Styling */
+.footer {
+    background: #333;
+    padding: 20px 0;
+}
+
+/* Custom Hover for Get Started Button */
+.custom-hover {
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.custom-hover:hover {
+    background-color: #c82333;
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+}
+
+
+
+/* Responsive Movie Cards */
+@media (max-width: 768px) {
+    .movie-section .col-md-3, 
+    .movie-section .col-md-4 {
+      flex: 0 0 50%; /* 2 cards per row on tablets */
+      max-width: 50%;
+      padding: 0 8px;
+    }
+    
+    .movie-section img {
+      height: 250px; /* Reduced height for mobile */
+      margin-bottom: 15px;
+    }
+    
+    .original-movie {
+      margin-right: 10px;
+      margin-bottom: 15px;
+    }
+  }
+  /* ===== DETAILS PAGE STYLES ===== */
+.movie-detail-hero {
+    height: 70vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    margin-bottom: 3rem;
+    background-color: #0f1014;
+}
+
+.movie-detail-overlay {
+    background: linear-gradient(to right, rgba(0,0,0,0.9) 30%, transparent);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+.movie-info {
+    max-width: 600px;
+}
+
+.movie-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.movie-meta {
+    margin-bottom: 1.5rem;
+}
+
+.movie-meta span {
+    margin-right: 1rem;
+}
+
+.movie-year, .movie-duration {
+    color: #aaa;
+}
+
+.movie-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.movie-actions .btn {
+    margin-right: 15px;
+    margin-bottom: 10px;
+    min-width: 120px;
+    padding: 0.5rem 1.5rem;
+}
+
+/* Similar Movies Section */
+.similar-movies {
+    padding: 2rem 0;
+}
+
+.section-title {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: white;
+}
+
+.similar-movies-container {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 15px;
+    gap: 15px;
+}
+
+.similar-movie-card {
+    flex: 0 0 auto;
+    width: 200px;
+    transition: transform 0.1s;
+}
+
+.similar-movie-card:hover {
+    transform: scale(1.05);
+}
+
+.similar-movie-card img {
+    border-radius: 8px;
+    width: 100%;
+    height: auto;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .movie-title {
+        font-size: 2rem;
+    }
+    
+    .movie-info {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+    
+    .similar-movie-card {
+        width: 150px;
+    }
+}
